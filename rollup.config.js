@@ -3,8 +3,10 @@ import commonjs from '@rollup/plugin-commonjs'
 import resolve from '@rollup/plugin-node-resolve'
 import external from 'rollup-plugin-peer-deps-external'
 import url from '@rollup/plugin-url'
+import { createRequire } from 'node:module'
 
-import pkg from './package.json'
+const require = createRequire(import.meta.url)
+const pkg = require('./package.json')
 
 export default {
   input: 'src/index.tsx',
